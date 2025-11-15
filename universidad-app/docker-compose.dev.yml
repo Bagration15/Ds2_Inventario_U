@@ -1,0 +1,56 @@
+# Docker Compose para desarrollo
+# Usa este archivo para desarrollo con hot reload
+# Ejecutar con: docker-compose -f docker-compose.dev.yml up
+
+services:
+  mongodb:
+    image: mongo:7
+    container_name: universidad-mongodb-dev
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: universidad
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - universidad-network
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: universidad-backend-dev
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - MONGODB_URI=mongodb://mongodb:27017/universidad
+      - PORT=3000
+      - JWT_SECRET=${JWT_SECRET:-dev-secret-key}
+      - JWT_EXPIRES_IN=${JWT_EXPIRES_IN:-24h}
+      - SMTP_HOST=${SMTP_HOST:-smtp.gmail.com}
+      - SMTP_PORT=${SMTP_PORT:-587}
+      - SMTP_USER=${SMTP_USER:-}
+      - SMTP_PASS=${SMTP_PASS:-}
+    depends_on:
+      - mongodb
+    networks:
+      - universidad-network
+    volumes:
+      # Montar código fuente para hot reload
+      - ./backend/src:/app/src
+      - ./backend/package.json:/app/package.json
+      - ./backend/tsconfig.json:/app/tsconfig.json
+      - ./backend/nest-cli.json:/app/nest-cli.json
+      - /app/node_modules
+      - /app/dist
+
+volumes:
+  mongodb_data:
+
+networks:
+  universidad-network:
+    driver: bridge
+
