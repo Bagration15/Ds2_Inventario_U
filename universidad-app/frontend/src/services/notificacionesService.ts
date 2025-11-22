@@ -33,22 +33,22 @@ export const notificacionesService = {
     if (filtros?.fechaHasta) params.append('fechaHasta', filtros.fechaHasta);
     if (filtros?.motivo) params.append('motivo', filtros.motivo);
     if (filtros?.estado) params.append('estado', filtros.estado);
-    
+
     return api.get(`/notificaciones/historial?${params.toString()}`).then(res => res.data);
   },
-  
+
   obtenerEstadisticas: (): Promise<any> => {
     return api.get('/notificaciones/estadisticas').then(res => res.data);
   },
-  
+
   verificarConfiguracion: (): Promise<any> => {
     return api.get('/notificaciones/verificar-configuracion').then(res => res.data);
   },
-  
+
   enviarPrueba: (email: string): Promise<any> => {
     return api.post('/notificaciones/enviar-prueba', { email }).then(res => res.data);
   },
-  
+
   verificarFaltasManual: (): Promise<any> => {
     return api.post('/notificaciones/verificar-faltas-manual').then(res => res.data);
   },

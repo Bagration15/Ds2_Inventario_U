@@ -10,7 +10,7 @@ export class AsistenciaService {
     @InjectModel(Asistencia.name) private asistenciaModel: Model<AsistenciaDocument>,
     @Inject(forwardRef(() => NotificacionesHistorialService))
     private historialService: NotificacionesHistorialService,
-  ) {}
+  ) { }
 
   async create(createAsistenciaDto: any): Promise<AsistenciaDocument> {
     const createdAsistencia = new this.asistenciaModel(createAsistenciaDto);
@@ -60,7 +60,7 @@ export class AsistenciaService {
       .populate('curso')
       .populate('estudiantesPresentes')
       .exec();
-    
+
     if (!updatedAsistencia) {
       throw new NotFoundException('Registro de asistencia no encontrado');
     }
@@ -70,16 +70,16 @@ export class AsistenciaService {
   async registrarAsistencia(id: string, estudiantesPresentes: string[]): Promise<AsistenciaDocument> {
     const asistencia = await this.asistenciaModel.findByIdAndUpdate(
       id,
-      { 
+      {
         estudiantesPresentes,
         estado: 'finalizada'
       },
       { new: true }
     )
-    .populate('docente', 'nombre email')
-    .populate('curso', 'nombre codigo')
-    .populate('estudiantesPresentes')
-    .exec();
+      .populate('docente', 'nombre email')
+      .populate('curso', 'nombre codigo')
+      .populate('estudiantesPresentes')
+      .exec();
 
     if (!asistencia) {
       throw new NotFoundException('Registro de asistencia no encontrado');
@@ -89,7 +89,7 @@ export class AsistenciaService {
     try {
       const docente = asistencia.docente as any;
       const curso = asistencia.curso as any;
-      
+
       if (docente && curso) {
         await this.historialService.crearRegistro({
           docente: docente._id.toString(),

@@ -18,7 +18,7 @@
 
 **Campos Actuales:**
 ```typescript
-- nombre: string (requerido)
+- nombre: string (requerido)  
 - email: string (requerido, único)
 - password: string (requerido)
 - departamento: string (requerido)

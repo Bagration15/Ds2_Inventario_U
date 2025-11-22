@@ -33,7 +33,7 @@ import { MailModule } from './mail/mail.module';
     EstudiantesModule,
     AdministradoresModule,
     UsuariosModule,
-    CursosModule,
+    CursosModule,     
     HorariosModule,
     AsistenciaModule,
     NotificacionesModule,

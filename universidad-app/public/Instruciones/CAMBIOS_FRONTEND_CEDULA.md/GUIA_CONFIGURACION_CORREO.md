@@ -34,8 +34,7 @@ Esta guía te ayudará a configurar y probar el sistema de envío de correos ele
    - Ve a: https://myaccount.google.com/security
    - Activa "Verificación en dos pasos"
 
-2. **Generar contraseña de aplicación:**
-   - Ve a: https://myaccount.google.com/apppasswords
+2. **Generar contraseña de aplicación:**   - Ve a: https://myaccount.google.com/apppasswords
    - Selecciona "Correo" y "Otro (nombre personalizado)"
    - Ingresa "Universidad App" y genera la contraseña
    - **Copia la contraseña** (16 caracteres sin espacios, o con espacios según cómo la muestre)

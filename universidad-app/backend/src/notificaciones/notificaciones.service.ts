@@ -98,7 +98,7 @@ export class NotificacionesService {
       // Registrar en el historial
       await this.historialService.crearRegistro({
         docente: docenteId || '',
-        curso: cursoId || '',
+        curso: cursoId || undefined, // Usar undefined en lugar de cadena vacía
         emailDestinatario: emailDocente,
         nombreDocente: nombreDocente,
         nombreCurso: nombreCurso,
@@ -113,7 +113,7 @@ export class NotificacionesService {
       // Registrar error en el historial
       await this.historialService.crearRegistro({
         docente: docenteId || '',
-        curso: cursoId || '',
+        curso: cursoId || undefined, // Usar undefined en lugar de cadena vacía
         emailDestinatario: emailDocente,
         nombreDocente: nombreDocente,
         nombreCurso: nombreCurso,

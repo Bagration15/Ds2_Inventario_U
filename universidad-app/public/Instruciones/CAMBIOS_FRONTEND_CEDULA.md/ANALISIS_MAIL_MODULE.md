@@ -8,7 +8,7 @@ El **MailModule** es un módulo de NestJS que proporciona funcionalidades básic
 - **Actualización de perfil** (profile update notifications)
 
 ---
-
+   
 ## 📋 Funcionalidades del MailModule
 
 ### Componentes

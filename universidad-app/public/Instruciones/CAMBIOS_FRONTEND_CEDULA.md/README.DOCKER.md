@@ -52,7 +52,7 @@ docker-compose up -d
 
 Este comando:
 - Construye las imágenes de backend y frontend
-- Inicia MongoDB, backend y frontendcls
+- Inicia MongoDB, backend y frontend
 - Los ejecuta en segundo plano (`-d`)
 
 ### Ver los logs

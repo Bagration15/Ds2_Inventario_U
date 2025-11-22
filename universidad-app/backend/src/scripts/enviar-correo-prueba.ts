@@ -17,7 +17,7 @@ async function enviarCorreoPrueba() {
     // Verificar configuración primero
     console.log('1️⃣  Verificando configuración SMTP...');
     const configValida = await notificacionesService.verificarConfiguracion();
-    
+
     if (!configValida) {
       console.error('❌ Error: La configuración SMTP no es válida');
       console.error('   Verifica las variables de entorno en .env');
@@ -25,13 +25,13 @@ async function enviarCorreoPrueba() {
       await app.close();
       process.exit(1);
     }
-    
+
     console.log('   ✅ Configuración SMTP válida\n');
 
     // Enviar correo de prueba
     console.log('2️⃣  Enviando correo de prueba...');
     const resultado = await notificacionesService.enviarEmailPrueba(emailDestino);
-    
+
     if (resultado.success) {
       console.log('   ✅', resultado.message);
       console.log('\n🎉 ¡Correo de prueba enviado exitosamente!');

@@ -32,10 +32,10 @@ function Layout({ children }: { children: React.ReactNode }) {
         { path: '/historial-notificaciones', label: 'Historial Notificaciones', icon: Mail }
       ]
       : user?.role === 'docente'
-      ? [
-        { path: '/mis-notificaciones', label: 'Mis Notificaciones', icon: Mail }
-      ]
-      : []
+        ? [
+          { path: '/mis-notificaciones', label: 'Mis Notificaciones', icon: Mail }
+        ]
+        : []
     ),
     { path: '/perfil', label: 'Perfil', icon: User },
   ];

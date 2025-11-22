@@ -14,4 +14,4 @@ import { NotificacionesModule } from '../notificaciones/notificaciones.module';
   providers: [AsistenciaService],
   exports: [AsistenciaService],
 })
-export class AsistenciaModule {}
+export class AsistenciaModule { }

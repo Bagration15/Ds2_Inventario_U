@@ -11,6 +11,7 @@ import { Horario, HorarioSchema } from '../horarios/schemas/horario.schema';
 import { Asistencia, AsistenciaSchema } from '../asistencia/schemas/asistencia.schema';
 import { Docente, DocenteSchema } from '../docentes/schemas/docente.schema';
 import { Administrador, AdministradorSchema } from '../administradores/schemas/administrador.schema';
+import { Curso, CursoSchema } from '../cursos/schemas/curso.schema';
 
 @Module({
   imports: [
@@ -22,11 +23,12 @@ import { Administrador, AdministradorSchema } from '../administradores/schemas/a
       { name: Docente.name, schema: DocenteSchema },
       { name: Administrador.name, schema: AdministradorSchema },
       { name: Notificacion.name, schema: NotificacionSchema },
+      { name: Curso.name, schema: CursoSchema },
     ]),
   ],
   controllers: [NotificacionesController],
   providers: [NotificacionesService, TareasNotificacionesService, NotificacionesHistorialService],
   exports: [NotificacionesService, NotificacionesHistorialService],
 })
-export class NotificacionesModule {}
+export class NotificacionesModule { }
 

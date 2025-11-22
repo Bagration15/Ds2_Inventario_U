@@ -16,7 +16,7 @@ interface Stats {
 function Dashboard() {
   const { user } = useAuth();
   const navigate = useNavigate();
-  
+
   const [stats, setStats] = useState<Stats>({
     docentes: 0,
     docentesActivos: 0,
@@ -46,9 +46,9 @@ function Dashboard() {
         user?.role === 'administrador' ? notificacionesService.obtenerEstadisticas().catch(() => null) : Promise.resolve(null),
         user?.role === 'administrador' ? notificacionesService.obtenerRecientes(10).catch(() => []) : Promise.resolve([])
       ]);
-      
+
       const docentesActivos = docentesData.filter(d => d.activo !== false).length;
-      
+
       setDocentes(docentesData);
       setStats({
         docentes: docentesData.length,
@@ -122,13 +122,13 @@ function Dashboard() {
           <h3>Total Docentes</h3>
           <div className="number">{stats.docentes}</div>
         </div>
-        
+
         <div className="stat-card">
           <Users />
           <h3>Docentes Activos</h3>
           <div className="number">{stats.docentesActivos}</div>
         </div>
-        
+
         {user?.role === 'administrador' && (
           <>
             <div className="stat-card">
@@ -136,7 +136,7 @@ function Dashboard() {
               <h3>Notificaciones Enviadas</h3>
               <div className="number">{stats.notificacionesEnviadas}</div>
             </div>
-            
+
             <div className="stat-card">
               <Mail />
               <h3>Errores de Notificación</h3>
@@ -150,7 +150,7 @@ function Dashboard() {
         <div className="table-container" style={{ marginTop: '2rem' }}>
           <div className="table-header">
             <h2>Notificaciones Recientes</h2>
-            <button 
+            <button
               className="add-button"
               onClick={() => setShowModalNotificacion(true)}
             >
@@ -158,7 +158,7 @@ function Dashboard() {
               Enviar Notificación Manual
             </button>
           </div>
-          
+
           {notificacionesRecientes.length > 0 ? (
             <table>
               <thead>
@@ -184,7 +184,7 @@ function Dashboard() {
                       })}
                     </td>
                     <td>
-                      {typeof notificacion.docente === 'object' 
+                      {typeof notificacion.docente === 'object'
                         ? notificacion.docente?.nombre || notificacion.nombreDocente
                         : notificacion.nombreDocente}
                     </td>
@@ -247,7 +247,7 @@ function Dashboard() {
         <div className="table-header">
           <h2>Bienvenido al Sistema Universitario</h2>
           {user?.role === 'administrador' && (
-            <button 
+            <button
               className="add-button"
               onClick={() => navigate('/crear-usuario')}
             >
@@ -258,27 +258,27 @@ function Dashboard() {
         </div>
         <div style={{ padding: '2rem', textAlign: 'center' }}>
           <p>Gestión de docentes y sistema de notificaciones automáticas.</p>
-          
+
           {user?.role === 'administrador' && (
             <div style={{ marginTop: '2rem', padding: '1.5rem', background: '#f5f5f5', borderRadius: '8px' }}>
               <h3 style={{ marginBottom: '1rem' }}>Panel de Administrador</h3>
               <p style={{ marginBottom: '1rem' }}>Gestiona docentes y visualiza el historial de notificaciones.</p>
               <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-                <button 
+                <button
                   className="save-button"
                   onClick={() => navigate('/crear-usuario')}
                 >
                   <UserPlus size={16} style={{ marginRight: '0.5rem' }} />
                   Crear Nuevo Docente
                 </button>
-                <button 
+                <button
                   className="action-button edit-button"
                   onClick={() => navigate('/historial-notificaciones')}
                 >
                   <Mail size={16} style={{ marginRight: '0.5rem' }} />
                   Ver Historial de Notificaciones
                 </button>
-                <button 
+                <button
                   className="save-button"
                   onClick={() => setShowModalNotificacion(true)}
                 >
@@ -302,73 +302,73 @@ function Dashboard() {
         >
           <div style={{ padding: '1.5rem' }}>
             <h2 style={{ marginTop: 0, marginBottom: '1.5rem' }}>Enviar Notificación Manual</h2>
-          {mensajeExito && (
-            <div style={{ padding: '1rem', background: '#d4edda', color: '#155724', borderRadius: '4px', marginBottom: '1rem' }}>
-              {mensajeExito}
-            </div>
-          )}
-          
-          <form onSubmit={(e) => { e.preventDefault(); handleEnviarNotificacionManual(); }}>
-            <div className="form-group">
-              <label>Docente *</label>
-              <select
-                value={notificacionForm.docenteId}
-                onChange={(e) => setNotificacionForm({ ...notificacionForm, docenteId: e.target.value })}
-                required
-              >
-                <option value="">Selecciona un docente</option>
-                {docentes.filter(d => d.activo !== false).map((docente) => (
-                  <option key={docente._id} value={docente._id}>
-                    {docente.nombre} - {docente.email}
-                  </option>
-                ))}
-              </select>
-            </div>
+            {mensajeExito && (
+              <div style={{ padding: '1rem', background: '#d4edda', color: '#155724', borderRadius: '4px', marginBottom: '1rem' }}>
+                {mensajeExito}
+              </div>
+            )}
 
-            <div className="form-group">
-              <label>Motivo *</label>
-              <select
-                value={notificacionForm.motivo}
-                onChange={(e) => setNotificacionForm({ ...notificacionForm, motivo: e.target.value as 'falta' | 'sin_registro' })}
-                required
-              >
-                <option value="sin_registro">Sin Registro de Asistencia</option>
-                <option value="falta">Falta a Clase</option>
-              </select>
-            </div>
+            <form onSubmit={(e) => { e.preventDefault(); handleEnviarNotificacionManual(); }}>
+              <div className="form-group">
+                <label>Docente *</label>
+                <select
+                  value={notificacionForm.docenteId}
+                  onChange={(e) => setNotificacionForm({ ...notificacionForm, docenteId: e.target.value })}
+                  required
+                >
+                  <option value="">Selecciona un docente</option>
+                  {docentes.filter(d => d.activo !== false).map((docente) => (
+                    <option key={docente._id} value={docente._id}>
+                      {docente.nombre} - {docente.email}
+                    </option>
+                  ))}
+                </select>
+              </div>
 
-            <div className="form-group">
-              <label>Mensaje Personalizado (Opcional)</label>
-              <textarea
-                value={notificacionForm.mensajePersonalizado}
-                onChange={(e) => setNotificacionForm({ ...notificacionForm, mensajePersonalizado: e.target.value })}
-                rows={4}
-                placeholder="Mensaje adicional para el docente..."
-              />
-            </div>
+              <div className="form-group">
+                <label>Motivo *</label>
+                <select
+                  value={notificacionForm.motivo}
+                  onChange={(e) => setNotificacionForm({ ...notificacionForm, motivo: e.target.value as 'falta' | 'sin_registro' })}
+                  required
+                >
+                  <option value="sin_registro">Sin Registro de Asistencia</option>
+                  <option value="falta">Falta a Clase</option>
+                </select>
+              </div>
 
-            <div style={{ display: 'flex', gap: '1rem', justifyContent: 'flex-end', marginTop: '1rem' }}>
-              <button
-                type="button"
-                className="action-button"
-                onClick={() => {
-                  setShowModalNotificacion(false);
-                  setNotificacionForm({ docenteId: '', motivo: 'sin_registro', mensajePersonalizado: '' });
-                  setMensajeExito('');
-                }}
-                disabled={enviandoNotificacion}
-              >
-                Cancelar
-              </button>
-              <button
-                type="submit"
-                className="save-button"
-                disabled={enviandoNotificacion || !notificacionForm.docenteId}
-              >
-                {enviandoNotificacion ? 'Enviando...' : 'Enviar Notificación'}
-              </button>
-            </div>
-          </form>
+              <div className="form-group">
+                <label>Mensaje Personalizado (Opcional)</label>
+                <textarea
+                  value={notificacionForm.mensajePersonalizado}
+                  onChange={(e) => setNotificacionForm({ ...notificacionForm, mensajePersonalizado: e.target.value })}
+                  rows={4}
+                  placeholder="Mensaje adicional para el docente..."
+                />
+              </div>
+
+              <div style={{ display: 'flex', gap: '1rem', justifyContent: 'flex-end', marginTop: '1rem' }}>
+                <button
+                  type="button"
+                  className="action-button"
+                  onClick={() => {
+                    setShowModalNotificacion(false);
+                    setNotificacionForm({ docenteId: '', motivo: 'sin_registro', mensajePersonalizado: '' });
+                    setMensajeExito('');
+                  }}
+                  disabled={enviandoNotificacion}
+                >
+                  Cancelar
+                </button>
+                <button
+                  type="submit"
+                  className="save-button"
+                  disabled={enviandoNotificacion || !notificacionForm.docenteId}
+                >
+                  {enviandoNotificacion ? 'Enviando...' : 'Enviar Notificación'}
+                </button>
+              </div>
+            </form>
           </div>
         </Modal>
       )}
